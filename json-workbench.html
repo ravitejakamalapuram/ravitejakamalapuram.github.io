@@ -77,33 +77,42 @@
     <header>
       <a href="index.html" class="back">&larr; Back to Developer Privacy Hub</a>
       <h1>Privacy Policy for JSON Workbench</h1>
-      <div class="meta">Effective Date: September 21, 2026 | Publisher: Raviteja Kamalapuram</div>
+      <div class="meta">Last updated: November 29, 2026 | Publisher: Raviteja Kamalapuram</div>
     </header>
 
     <div class="highlight-box">
-      <strong>Summary:</strong> JSON Workbench is a local-first developer productivity tool. All JSON parsing, formatting, querying (via client-side WebAssembly), and schema validation execute strictly within your local browser. No document content or queries are ever sent to remote servers.
+      <strong>Summary:</strong> JSON Workbench is a local-first tool for reading and fixing JSON. Everything you open, paste, drop or decode is processed inside your browser, on your device. Nothing is ever uploaded, and the extension has no telemetry.
     </div>
 
     <h2>1. Single Purpose</h2>
-    <p>JSON Workbench provides developers with a local-first workspace to inspect, format, transform (via JQ and DuckDB-Wasm), and validate JSON data entirely within the client browser context.</p>
+    <p>JSON Workbench lets developers open, read, fix and convert JSON, JSONL and YAML data locally in the browser.</p>
 
     <h2>2. Data Collection and Usage</h2>
     <p>JSON Workbench maintains a strict <strong>zero remote data collection</strong> standard:</p>
     <ul>
-      <li><strong>No JSON Data Transmission</strong>: Any JSON documents you paste, load, transform, or inspect remain solely in your browser memory. We never transmit your payloads to any external server or API.</li>
-      <li><strong>No Personally Identifiable Information (PII)</strong>: We do not collect, request, or store names, email addresses, or user identifiers.</li>
-      <li><strong>No Browsing Activity Tracking</strong>: We do not observe or record web pages you visit, browsing history, or network requests.</li>
-      <li><strong>No Third-Party Analytics</strong>: We do not integrate Google Analytics, telemetry libraries, advertising SDKs, or session-recording tools.</li>
+      <li><strong>No JSON data transmission</strong>: JSON, JSONL, NDJSON and YAML files you open, paste or drop, and any token you decode, are processed in the extension's page and its background workers. They are never sent to any server. The extension's pages run under a content security policy (<code>default-src 'self'</code>, <code>connect-src 'self'</code>) that makes Chrome block them from loading or connecting to any other address, so this is enforced by the browser and not only promised.</li>
+      <li><strong>No personal information</strong>: We do not collect, request or store names, email addresses or user identifiers.</li>
+      <li><strong>No browsing activity</strong>: The extension does not read the pages you visit or your tabs, and requests no access to websites.</li>
+      <li><strong>No telemetry or third-party analytics</strong>: No usage data, analytics or crash reports are sent, and no advertising or session-recording tools are used.</li>
     </ul>
 
     <h2>3. Permissions and Justifications</h2>
     <p>JSON Workbench requests only the following permissions:</p>
     <ul>
-      <li><code>storage</code>: Used strictly to persist your editor settings (e.g. font size, indentation preferences, dark/light theme, and word wrap) locally across sessions via <code>chrome.storage.local</code>.</li>
+      <li><code>sidePanel</code>: Displays the workbench in Chrome's side panel. The toolbar button opens it.</li>
+      <li><code>storage</code>: Keeps the settings listed in section 4 on your device via <code>chrome.storage.local</code>.</li>
     </ul>
+    <p>The extension declares no other permission: no host permissions, no content scripts, no access to your tabs and no clipboard permission. Saving a file goes through your browser's download.</p>
 
     <h2>4. Data Storage and Retention</h2>
-    <p>All editor preferences are retained in Chrome's sandboxed local storage on your machine. You can clear this data at any time by clearing extension data or uninstalling the extension.</p>
+    <p>The following is stored in Chrome's local storage on your machine and never leaves it:</p>
+    <ul>
+      <li>Your theme (light or dark).</li>
+      <li>The memory limit for whole-document operations (32, 64 or 128 MB).</li>
+      <li>The newest 10 files you opened or dropped: file name, size and time only, never their content.</li>
+      <li>Whether the one-time "rate this extension" note was shown, and whether a file over 10 MB has been opened.</li>
+    </ul>
+    <p>Text you paste and files you open are not stored; they are held in memory while the document is open. "Clear local data" in Settings removes all of the above, and uninstalling the extension does too.</p>
 
     <h2>5. Compliance with Chrome Web Store Policies</h2>
     <p>JSON Workbench adheres fully to the Chrome Web Store Developer Program Policies, specifically the User Data FAQ and Limited Use requirements. We affirm that:</p>
